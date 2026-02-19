@@ -1,0 +1,42 @@
+stages:
+  unpack:
+    cmd: >-
+      python src/unpack_data.py
+      data/bronze/random_split
+      raw
+      combined_raw.csv
+    deps:
+      - src/unpack_data.py
+      - data/bronze/random_split/
+    outs:
+      - data/raw_combined/combined_raw.csv
+
+  preprocess:
+    cmd: >-
+      python src/preprocess_to_staging.py
+      raw
+      staging
+      combined_raw.csv
+      preprocessed
+    deps:
+      - src/preprocess_to_staging.py
+      - data/raw_combined/combined_raw.csv
+    outs:
+      - data/staging/preprocessed_train.csv
+      - data/staging/preprocessed_dev.csv
+      - data/staging/preprocessed_test.csv
+      - data/staging/preprocessed_label_mapping.json
+      - data/staging/preprocessed_class_weights.json
+
+  curate:
+    cmd: >-
+      python src/process_to_curated.py
+      --bucket_staging staging
+      --bucket_curated curated
+      --input_file preprocessed_train.csv
+      --output_file tokenized_train.csv
+    deps:
+      - src/process_to_curated.py
+      - data/staging/preprocessed_train.csv
+    outs:
+      - data/curated/tokenized_train.csv

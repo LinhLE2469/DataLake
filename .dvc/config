@@ -1,0 +1,5 @@
+[core]
+    remote = localstack
+['remote "localstack"']
+    url = s3://dvc-storage
+    endpointurl = http://localhost:4566
