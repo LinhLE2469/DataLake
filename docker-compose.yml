@@ -1,4 +1,4 @@
-version: '3.8'
+#version: '3.8'
 
 services:
   localstack:
@@ -118,18 +118,8 @@ services:
     environment:
       - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
       - AIRFLOW__CORE__EXECUTOR=LocalExecutor
-    command: >
-      bash -c "
-        airflow db init &&
-        airflow users delete --username airflow || true &&
-        airflow users create \
-          --username airflow \
-          --password airflow \
-          --firstname Admin \
-          --lastname User \
-          --role Admin \
-          --email admin@example.com
-      "
+    command: |
+      bash -c 'airflow db init && airflow users delete --username airflow || true && airflow users create --username airflow --password airflow --firstname Admin --lastname User --role Admin --email admin@example.com'
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
