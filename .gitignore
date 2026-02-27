@@ -6,3 +6,8 @@ data/
 .dvc/tmp/
 *.egg-info/
 .DS_Store
+# Ignore all log files
+*.log
+
+# Ignore logs folder
+logs/
