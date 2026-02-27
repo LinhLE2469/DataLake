@@ -220,11 +220,12 @@ def main():
     parser = argparse.ArgumentParser(
         description="Staging (MySQL) vers Curated (MongoDB) avec tokenisation"
     )
-    parser.add_argument("--db-host", type=str, default="localhost")
+    # Use Docker service names as defaults so scripts run correctly inside containers
+    parser.add_argument("--db-host", type=str, default="mysql")
     parser.add_argument("--db-user", type=str, default="root")
     parser.add_argument("--db-password", type=str, default="root")
     parser.add_argument("--db-name", type=str, default="staging")
-    parser.add_argument("--mongo-uri", type=str, default="mongodb://localhost:27017/")
+    parser.add_argument("--mongo-uri", type=str, default="mongodb://mongodb:27017/")
     parser.add_argument("--tokenizer", type=str, default="distilbert-base-uncased")
     parser.add_argument("--max-length", type=int, default=512)
     parser.add_argument("--split", type=str, default="train")
