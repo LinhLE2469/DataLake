@@ -8,6 +8,5 @@ data/
 .DS_Store
 # Ignore all log files
 *.log
-
 # Ignore logs folder
 logs/

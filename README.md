@@ -6,7 +6,7 @@ La pipeline est composée de trois étapes principales :
 
 * Raw : Extraction des données sources vers une zone brute
 * Staging : Transformation et chargement dans MySQL
-* Curated : Traitement final et stockage dans MongoDB
+* Curated : Traitement final (tokenization) et stockage dans MongoDB
 
 
 ## Prérequis
