@@ -24,6 +24,7 @@ The idea was to process both sources through the same Airflow pipeline and the s
                                                                    │ reads
         raw (MinIO, as-ingested) ──▶ staging (MinIO, Parquet) ──▶ curated (Postgres)
 ```
+<img width="664" height="349" alt="Screenshot 2026-07-10 at 11 24 29" src="https://github.com/user-attachments/assets/64def38b-172f-4839-af65-a7fb862a3a1b" />
 
 - **Raw** — MinIO (S3-compatible) bucket `raw`. Objects stored exactly as ingested: one JSON file per city per API poll, and the Kaggle CSV dropped whole.
 - **Staging** — MinIO bucket `staging`. Both sources normalized onto the same canonical schema (city, country, lat/lon, `observed_at`, temperature, humidity, wind, PM2.5/PM10/CO/NO2/O3, AQI, source) and stored as Parquet.
