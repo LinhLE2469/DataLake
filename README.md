@@ -107,6 +107,6 @@ These test schema validation, both sources' normalization logic, and the rolling
 
 ## Known limitations
 
-- The city list for the API DAG is a fixed set in `common/config.py` (not user-configurable via the API) — intentional for the standard-level scope.
-- Anomaly bounds are cold-start-inert: a city needs a few historical readings before the IQR bounds become meaningful.
+- The list of cities processed by the API DAG is hard-coded in common/config.py, so it cannot be changed through the API. This was a deliberate choice to keep the project within the standard-level scope.
+- Anomaly detection needs some historical data before it becomes reliable. For a city with only a few records, the IQR-based bounds are still too early to be very meaningful.
 
