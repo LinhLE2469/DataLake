@@ -1,6 +1,13 @@
 # Weather & Air Quality Data Lake
 
-A raw → staging → curated data lake for global weather and air-quality data, built for the EFREI *Data Lakes & Data Integration* final project (standard level). Two heterogeneous sources — a scheduled public API and a bulk historical file dataset — are ingested through the same Airflow pipeline and transform logic, then served through a FastAPI gateway.
+For this project, I implemented a data lake with the three classic layers—raw → staging → curated—to store weather and air quality data.
+
+The pipeline is fed by two quite different data sources:
+
+* a public API queried every hour (Open-Meteo);
+* a CSV dataset downloaded from Kaggle (Global Weather Repository), which is imported manually.
+
+The idea was to process both sources through the same Airflow pipeline and the same transformation logic, so that they both end up in a single curated table, which is then exposed through a FastAPI API.
 
 ## Architecture
 
