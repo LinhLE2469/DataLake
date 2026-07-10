@@ -1,0 +1,8 @@
+requests==2.32.3
+boto3==1.35.36
+# pandas>=2.2 requires SQLAlchemy>=2.0 for its to_sql/read_sql engine detection;
+# Airflow 2.10.3 bundles SQLAlchemy 1.4.x and upgrading it breaks Airflow's own
+# ORM, so pandas is pinned to the last release compatible with SQLAlchemy 1.4.
+pandas==2.1.4
+pyarrow==17.0.0
+psycopg2-binary==2.9.9
